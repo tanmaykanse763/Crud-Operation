@@ -1,0 +1,76 @@
+<mvc:View
+    controllerName="project2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Northwind Products">
+
+        <content>
+
+
+            <OverflowToolbar>
+
+                <Title text="Products"/>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Create"
+                    icon="sap-icon://add"
+                    type="Emphasized"
+                    press="onOpenCreateDialog"/>
+
+                <Button
+                    text="Update"
+                    icon="sap-icon://edit"
+                    press="onOpenUpdateDialog"/>
+
+                <Button
+                    text="Delete"
+                    icon="sap-icon://delete"
+                    type="Negative"
+                    press="onDelete"/>
+
+            </OverflowToolbar>
+
+            <Table
+                id="productTable"
+                mode="SingleSelectLeft"
+                growing="true"
+                growingThreshold="10"
+                growingScrollToLoad="true"
+                width="100%"
+                items="{/Products}">
+
+                <columns>
+
+                    <Column><Text text="ID"/></Column>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Price"/></Column>
+                    <Column><Text text="Quantity"/></Column>
+                    <Column><Text text="Stock"/></Column>
+                    <Column><Text text="Status"/></Column>
+                    <Column><Text text="Discontinued"/></Column>
+
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{ProductID}"/>
+                            <Text text="{ProductName}"/>
+                            <Text text="{ path: 'UnitPrice', formatter: '.formatPrice' }"/>
+                            <Text text="{QuantityPerUnit}"/>
+                            <Text text="{UnitsInStock}"/>
+                            <Text text="{ path: 'UnitsInStock', formatter: '.formatStockStatus' }"/>
+                            <Text text="{ path: 'UnitsInStock', formatter: '.formatStockStatus' }"/>
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
